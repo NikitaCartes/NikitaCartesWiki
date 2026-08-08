@@ -73,7 +73,8 @@ Requires [Text Placeholder API](https://modrinth.com/mod/placeholder-api).
 
 ## Supported versions
 
-- Loaders: Fabric [1.20+] and NeoForge [26.1+]
+- Fabric: 1.20 - 1.20.6, 1.21 - 1.21.10, 1.21.11, 26.1, 26.2+
+- NeoForge: 1.21 - 1.21.10, 1.21.11, 26.1, 26.2+
 - Placeholders are available on Fabric only.
 
 ## Links

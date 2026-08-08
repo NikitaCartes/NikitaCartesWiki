@@ -13,7 +13,8 @@ None. The XP amount is fixed at 20 and there is no config file.
 
 ## Supported versions
 
-- Loaders: Fabric [1.19+] and NeoForge [26.1+]
+- Fabric: 1.19.1 - 1.21.11, 26.1+
+- NeoForge: 1.21 - 1.21.11, 26.1+
 
 ## Links
 

@@ -11,8 +11,8 @@ never shows. There is no config file and nothing to toggle.
 
 ## Supported versions
 
-- Minecraft 1.19+
-- Loaders: Fabric [1.19+] and NeoForge [26.1+]
+- Fabric: 1.19.1 - 1.20.4, 1.20.5 - 1.21.11, 26.1+
+- NeoForge: 1.21 - 1.21.1, 1.21.2 - 1.21.11, 26.1+
 
 ## Links
 

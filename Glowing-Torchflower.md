@@ -29,7 +29,8 @@ Light levels range from 0 to 15. Changes apply on game restart.
 
 ## Supported versions
 
-- Loaders: Fabric [1.20+] and NeoForge [26.2+]
+- Fabric: 1.19.4, 1.20 - 1.21.1, 1.21.2 - 1.21.11, 26.1, 26.2+
+- NeoForge: 1.21 - 1.21.1, 1.21.2 - 1.21.11, 26.1, 26.2+
 
 ## Links
 

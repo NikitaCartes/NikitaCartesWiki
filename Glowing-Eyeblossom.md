@@ -31,7 +31,8 @@ after a restart.
 
 ## Supported versions
 
-- Loaders: Fabric [1.20.4+] and NeoForge [26.2+]
+- Fabric: 1.21.4 - 1.21.11, 26.1, 26.2+
+- NeoForge: 1.21.4 - 1.21.11, 26.1, 26.2+
 
 ## Links
 

@@ -9,8 +9,8 @@ This mod re-introduce [MC-56653](https://bugs.mojang.com/browse/MC/issues/MC-566
 
 ## Supported versions
 
-- Minecraft 1.21.5+
-- Loaders: Fabric [1.21.5+] and NeoForge [26.1+]
+- Fabric: 1.21.5 - 1.21.11, 26.1+
+- NeoForge: 1.21.5 - 1.21.11, 26.1+
 
 ## Links
 
