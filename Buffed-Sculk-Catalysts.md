@@ -13,8 +13,9 @@ None. The XP amount is fixed at 20 and there is no config file.
 
 ## Supported versions
 
-- Fabric: 1.19.1 - 1.21.11, 26.1+
-- NeoForge: 1.21 - 1.21.11, 26.1+
+- Fabric: 1.19.1 - 1.21.11, 26.1 - 26.3, 26.4
+- NeoForge: 1.21 - 1.21.11, 26.1 - 26.3, 26.4
+- Forge: 1.20.1
 
 ## Links
 
@@ -22,3 +23,31 @@ None. The XP amount is fixed at 20 and there is no config file.
 - [Modrinth](https://modrinth.com/mod/buffedsculkcatalysts)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/buffedsculkcatalysts)
 - [Discord](https://discord.gg/UY4nhvUzaK)
+
+## Changelog
+
+### 1.1.4 (2026-12-17)
+
+- Added Forge 1.20.1 support.
+
+### 1.1.3 (2026-12-11)
+
+- Added Minecraft 26.4 support.
+
+### 1.1.2 (2026-08-16)
+
+- Added NeoForge 1.21 - 1.21.11 support
+- Added Minecraft 26.3 support.
+
+### 1.1.1 (2026-08-16)
+
+- Added a build of the current version for Fabric 1.19.1 - 1.21.11.
+
+### 1.1.0 (2026-07-04)
+
+- Added Minecraft 26.1 and 26.2 support
+- Added NeoForge support.
+
+### 1.0.0 (2022-07-20)
+
+- First release for Fabric 1.19.1 and later.

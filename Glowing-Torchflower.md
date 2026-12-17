@@ -17,7 +17,8 @@ Works better when installed on both the server and the client.
 ## Settings
 
 The config file is at `<game directory>/config/GlowingTorchflower/main.conf`.
-Light levels range from 0 to 15. Changes apply on game restart.
+Light levels range from 0 to 15. The mod corrects values outside this range
+when it loads the config. Changes apply on game restart.
 
 | Setting                         | Default | Description                                       |
 |---------------------------------|---------|---------------------------------------------------|
@@ -31,6 +32,7 @@ Light levels range from 0 to 15. Changes apply on game restart.
 
 - Fabric: 1.19.4, 1.20 - 1.21.1, 1.21.2 - 1.21.11, 26.1, 26.2+
 - NeoForge: 1.21 - 1.21.1, 1.21.2 - 1.21.11, 26.1, 26.2+
+- Forge: 1.20.1
 
 ## Links
 
@@ -38,3 +40,41 @@ Light levels range from 0 to 15. Changes apply on game restart.
 - [Modrinth](https://modrinth.com/mod/glowing-torchflower)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/glowing-torchflower)
 - [Discord](https://discord.gg/UY4nhvUzaK)
+
+## Changelog
+
+### 1.4.3 (2026-12-17)
+
+- Added Forge 1.20.1 support.
+
+### 1.4.2 (2026-12-11)
+
+- Added Minecraft 26.3 and 26.4 support
+- Fixed: brightness values outside 0 - 15 are corrected when the config loads.
+
+### 1.4.1 (2026-08-16)
+
+- Added builds of the current version for Fabric 1.19.4 - 1.21.11 and 26.1, and for NeoForge 1.21 - 1.21.11 and 26.1.
+
+### 1.4.0 (2026-07-04)
+
+- Added NeoForge support for Minecraft 26.2.
+
+### 1.3.0 (2024-12-29)
+
+- Fixed a game crash at start when the config file could not be read ([#6](https://github.com/NikitaCartes/Glowing-Torchflower/issues/6))
+- Fixed: with Glowing Eyeblossom installed, the config file used the wrong template ([#7](https://github.com/NikitaCartes/Glowing-Torchflower/issues/7))
+- Added Minecraft 26.1 (2026-04-19) and 26.2 (2026-06-19) support.
+
+### 1.2.0 (2024-11-29)
+
+- Added the config file `config/GlowingTorchflower/main.conf` to change the brightness.
+
+### 1.1.0 (2024-07-02)
+
+- Fixed compatibility issues with Wilder Wild and Cobblemon
+- Added Minecraft 1.21.2 and 1.21.3 support (2024-10-27).
+
+### 1.0.0 (2023-02-16)
+
+- First release for Fabric 1.19.4. Builds for 1.20 - 1.21 followed in 2023 and 2024.

@@ -11,8 +11,9 @@ never shows. There is no config file and nothing to toggle.
 
 ## Supported versions
 
-- Fabric: 1.19.1 - 1.20.4, 1.20.5 - 1.21.11, 26.1+
+- Fabric: 1.19.1 - 1.20.4, 1.20.5 - 1.21.1, 1.21.2 - 1.21.11, 26.1+
 - NeoForge: 1.21 - 1.21.1, 1.21.2 - 1.21.11, 26.1+
+- Forge: 1.20.1
 
 ## Links
 
@@ -20,3 +21,32 @@ never shows. There is no config file and nothing to toggle.
 - [Modrinth](https://modrinth.com/mod/disableinsecurechattoast)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/disable-insecure-chat-toast)
 - [Discord](https://discord.gg/UY4nhvUzaK)
+
+## Changelog
+
+### 1.2.3 (2026-12-17)
+
+- Added Forge 1.20.1 support.
+
+### 1.2.2 (2026-12-11)
+
+- Added Minecraft 26.4 support
+- Fixed compatibility with other mods that change the same toast code.
+
+### 1.2.1 (2026-08-16)
+
+- Added builds of the current version for Fabric 1.19.1 - 1.21.11 and NeoForge 1.21 - 1.21.11
+- Added Minecraft 26.3 support.
+
+### 1.2.0 (2026-07-04)
+
+- Added NeoForge support for Minecraft 26.1 and 26.2.
+
+### 1.1.0 (2022-07-27)
+
+- Added Minecraft 1.19.1 support, later extended to 1.19.2 - 1.20.4
+- Added Minecraft 1.20.5 - 1.21.x (2024-05-05) and 26.1 - 26.2 (2026-04-19) support.
+
+### 1.0.0 (2022-07-21)
+
+- First release for Fabric 1.19.1-rc2.
