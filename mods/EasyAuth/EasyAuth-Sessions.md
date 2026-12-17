@@ -13,4 +13,4 @@ Sessions do not apply to contested and displaced sessions of the [Premium nickna
 
 The video below is showing the example
 
-[[img/EasyAuth/session_showcase.gif|Cannot load gif.]]
+[[/img/EasyAuth/session_showcase.gif|Cannot load gif.]]

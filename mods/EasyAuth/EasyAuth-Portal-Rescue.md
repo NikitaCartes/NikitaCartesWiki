@@ -3,4 +3,4 @@ The feature can be enabled / disabled in config, under the name `try-portal-resc
 
 The video below is showing the example
 
-[[img/EasyAuth/portal_rescue.gif|Cannot load gif.]]
+[[/img/EasyAuth/portal_rescue.gif|Cannot load gif.]]

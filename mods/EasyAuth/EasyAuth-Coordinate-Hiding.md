@@ -14,4 +14,4 @@ If you do not want to type in coordinates, you can just stand on the spawn point
 
 The video below is showing the example
 
-[[img/EasyAuth/coordinate_hiding.gif|Cannot load gif.]]
+[[/img/EasyAuth/coordinate_hiding.gif|Cannot load gif.]]
