@@ -1,0 +1,33 @@
+[submodule "mods/EasyAuth"]
+	path = mods/EasyAuth
+	url = https://github.com/NikitaCartes/EasyAuth.wiki.git
+[submodule "mods/Buffed-Sculk-Catalysts"]
+	path = mods/Buffed-Sculk-Catalysts
+	url = https://github.com/NikitaCartes/BuffedSculkCatalysts.wiki.git
+[submodule "mods/Dimensional-Tracker"]
+	path = mods/Dimensional-Tracker
+	url = https://github.com/NikitaCartes/DimensionalTracker.wiki.git
+[submodule "mods/Disable-Insecure-Chat-Toast"]
+	path = mods/Disable-Insecure-Chat-Toast
+	url = https://github.com/NikitaCartes/DisableInsecureChatToast.wiki.git
+[submodule "mods/EasyWhitelist"]
+	path = mods/EasyWhitelist
+	url = https://github.com/NikitaCartes/EasyWhitelist.wiki.git
+[submodule "mods/Glowing-Eyeblossom"]
+	path = mods/Glowing-Eyeblossom
+	url = https://github.com/NikitaCartes/Glowing-Eyeblossom.wiki.git
+[submodule "mods/Glowing-Torchflower"]
+	path = mods/Glowing-Torchflower
+	url = https://github.com/NikitaCartes/Glowing-Torchflower.wiki.git
+[submodule "mods/Optimized-Cushions"]
+	path = mods/Optimized-Cushions
+	url = https://github.com/NikitaCartes/Optimized-Cushions.wiki.git
+[submodule "mods/Personal-Borders"]
+	path = mods/Personal-Borders
+	url = https://github.com/NikitaCartes/Personal-Borders.wiki.git
+[submodule "mods/Restricted-Crafting"]
+	path = mods/Restricted-Crafting
+	url = https://github.com/NikitaCartes/restricted-crafting.wiki.git
+[submodule "mods/Return-my-xp-farm"]
+	path = mods/Return-my-xp-farm
+	url = https://github.com/NikitaCartes/Return-my-gold-farm.wiki.git
