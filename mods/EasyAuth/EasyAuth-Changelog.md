@@ -222,15 +222,64 @@ This page lists every EasyAuth version that was published on Modrinth or GitHub,
 - Added `allowCommands` and `allowedCommands` to allow all commands, or some commands, before login
 - Fixed an error at server start when `server.properties` has no `enforce-secure-profile` line ([#97](https://github.com/NikitaCartes/EasyAuth/issues/97)).
 
-### 3.0.0 betas (2022-06-07 - 2023-06-12)
+### 3.0.0-17 (2023-06-12)
 
-This entry covers the beta versions 3.0.0-6 - 3.0.0-17.
+- Changed: `forcedOfflinePlayers` has priority over `verifiedOnlinePlayer`, and `auth addToForcedOffline` removes the player from `verifiedOnlinePlayer`
+- Changed the default of `premiumAutologin` to `true`, and added a warning when `online-mode` is on with `premiumAutologin` off
+- Improved debug logging
 
-- Added Minecraft 1.19 (3.0.0-6), 1.19.1 and 1.19.2 (3.0.0-8), 1.19.3 (3.0.0-11), 1.19.4 (3.0.0-15) and 1.20 (3.0.0-16) support, with builds for 1.17 - 1.18.2
-- Added Floodgate support with `floodgateAutologin` and `floodgateBypassUsernameRegex`, and [Text Placeholder API](https://modrinth.com/mod/placeholder-api) formats in messages
-- Changed the MySQL options to `MySQLHost`, `MySQLUser` and `MySQLPassword` ([#37](https://github.com/NikitaCartes/EasyAuth/issues/37)). Added the list `verifiedOnlinePlayer` ([#51](https://github.com/NikitaCartes/EasyAuth/issues/51)). `forcedOfflinePlayers` has priority over the list
-- Added a database autosave, a database save on `save-all`, a database reconnect on `auth reload`, and a warning about `enforce-secure-profile` ([#68](https://github.com/NikitaCartes/EasyAuth/issues/68))
-- Fixed commands before login ([#52](https://github.com/NikitaCartes/EasyAuth/issues/52)), softlocks in portals ([#48](https://github.com/NikitaCartes/EasyAuth/issues/48)), crashes with fake players ([#46](https://github.com/NikitaCartes/EasyAuth/issues/46)), falls through half-blocks and the Mojang API check ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83)).
+### 3.0.0-16 (2023-06-07)
+
+- Added Minecraft 1.20 support
+- Added the list `verifiedOnlinePlayer` ([#51](https://github.com/NikitaCartes/EasyAuth/issues/51))
+- Added a warning about `enforce-secure-profile` ([#68](https://github.com/NikitaCartes/EasyAuth/issues/68))
+- Added a Polish translation
+- Fixed: online players were sometimes treated as offline ([#51](https://github.com/NikitaCartes/EasyAuth/issues/51))
+- Fixed a blank UUID in the console log ([#88](https://github.com/NikitaCartes/EasyAuth/issues/88))
+- Fixed the MySQL reconnect and the Placeholder API formatting in the offline UUID and registered players messages
+
+### 3.0.0-15 (2023-03-17)
+
+- Added Minecraft 1.19.4 support
+- Fixed a few null errors
+
+### 3.0.0-14 (2023-02-06)
+
+- Added `floodgateBypassUsernameRegex`: Floodgate players can join when their username does not match the username regex
+- Added a database autosave
+- Added a Ukrainian translation
+- Added builds for Minecraft 1.17 - 1.18.2
+- Fixed falling through half-blocks on login and the Mojang API check ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83))
+- Reworked fake player detection
+
+### 3.0.0-11 (2022-12-12)
+
+- Added Minecraft 1.19.3 support
+- Added a database save on `save-all` and a database reconnect on `auth reload`
+- Improved the kick after too many login attempts
+- Fixed the hiding of unauthenticated players in the tab list
+- Fixed the command check before login: it allowed commands that start with `login`, `register` or `l` ([#56](https://github.com/NikitaCartes/EasyAuth/issues/56))
+- Changed the Simplified Chinese translation
+
+### 3.0.0-8 (2022-07-27)
+
+- Added Minecraft 1.19.1 and 1.19.2 support
+- Fixed the MongoDB connection string
+- Changed: EasyAuth creates the `levelDBStore` folder only with LevelDB
+- Changed the Czech translation
+
+### 3.0.0-7 (2022-06-24)
+
+- Fixed commands before login ([#52](https://github.com/NikitaCartes/EasyAuth/issues/52))
+- Fixed server-side translation ([#36](https://github.com/NikitaCartes/EasyAuth/issues/36))
+
+### 3.0.0-6 (2022-06-07)
+
+- Added Minecraft 1.19 support
+- Added Floodgate support with `floodgateAutologin`
+- Added [Text Placeholder API](https://modrinth.com/mod/placeholder-api) formats in messages
+- Changed the MySQL options to `MySQLHost`, `MySQLUser` and `MySQLPassword` and fixed the MySQL connection ([#37](https://github.com/NikitaCartes/EasyAuth/issues/37))
+- Fixed softlocks in portals ([#48](https://github.com/NikitaCartes/EasyAuth/issues/48)) and crashes with fake players ([#46](https://github.com/NikitaCartes/EasyAuth/issues/46))
 
 ## 2.x
 
