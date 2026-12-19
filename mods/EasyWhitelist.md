@@ -66,58 +66,97 @@ None.
 
 ## Changelog
 
-### 1.2.2 (2026-12-17)
+### [1.2.2] - 2026-12-17
 
-- Added Forge 1.20.1 support. Forge uses operator levels, not permissions.
+#### Added
 
-### 1.2.1 (2026-12-11)
+- Forge 1.20.1 support. Forge uses operator levels, not permissions.
 
-- Added Minecraft 26.4 support
-- Changed Fabric 26.4 to read permissions through Fabric API instead of `fabric-permissions-api`. The permission names did not change.
+### [1.2.1] - 2026-12-11
 
-### 1.2.0 (2026-11-15)
+#### Added
 
-- Added NeoForge support for Minecraft 1.21.1 - 26.3
-- Added builds of the current version for Fabric 1.20 - 1.21.10.
+- Minecraft 26.4 support.
 
-### 1.1.4 (2026-03-31)
+#### Changed
 
-- Added Minecraft 26.1 - 26.3 support.
+- On Fabric 26.4, permissions are read through Fabric API instead of `fabric-permissions-api`. The permission names did not change.
 
-### 1.1.3 (2025-12-27)
+### [1.2.0] - 2026-11-15
 
-- Changed the commands to use the real UUID of a player who is online
-- Fixed `/easyban` so that it kicks a banned player who is online.
+#### Added
 
-### 1.1.2 (2025-12-12)
+- NeoForge support for Minecraft 1.21.1 - 26.3.
+- Builds of the current version for Fabric 1.20 - 1.21.10.
 
-- Added Minecraft 1.21.11 support.
+### [1.1.4] - 2026-03-31
 
-### 1.1.1 (2025-10-03)
+#### Added
 
-- Added Minecraft 1.21.9 and 1.21.10 support.
+- Minecraft 26.1 - 26.3 support.
 
-### 1.1.0 (2025-06-17)
+### [1.1.3] - 2025-12-27
 
-- Removed `fabric-permissions-api` and the Fabric API modules from the mod file. Install Fabric API separately
-- Changed: without `fabric-permissions-api`, the commands check the operator level
-- Added Minecraft 1.21.6 - 1.21.8 support.
+#### Changed
 
-### 1.0.1 (2022-06-07)
+- The commands use the real UUID of a player who is online.
 
-- Removed the Fabric API dependency. The mod file includes the Fabric API modules that it uses
-- Added Minecraft 1.19 - 1.19.4 support, and 1.20 - 1.21.5 support (2023-06-04).
+#### Fixed
 
-### 1.0.0 (2021-12-30)
+- `/easyban` now kicks a banned player who is online.
 
-- Added permissions for all commands
-- Added Minecraft 1.18.2 support.
+### [1.1.2] - 2025-12-12
 
-### 0.2.0 (2021-10-24)
+#### Added
 
-- Added the commands `/easywhitelist remove`, `/easyban`, `/easypardon`, `/easyop` and `/easydeop`
-- Added Minecraft 1.18 and 1.18.1 support (2021-11-30).
+- Minecraft 1.21.11 support.
 
-### 0.1.0 (2021-10-23)
+### [1.1.1] - 2025-10-03
+
+#### Added
+
+- Minecraft 1.21.9 and 1.21.10 support.
+
+### [1.1.0] - 2025-06-17
+
+#### Added
+
+- Minecraft 1.21.6 - 1.21.8 support.
+
+#### Changed
+
+- Without `fabric-permissions-api`, the commands check the operator level.
+
+#### Removed
+
+- The mod file no longer includes `fabric-permissions-api` or the Fabric API modules. Install Fabric API separately.
+
+### [1.0.1] - 2022-06-07
+
+#### Added
+
+- Minecraft 1.19 - 1.19.4 support, and 1.20 - 1.21.5 support (2023-06-04).
+
+#### Removed
+
+- The Fabric API dependency. The mod file includes the Fabric API modules that it uses.
+
+### [1.0.0] - 2021-12-30
+
+#### Added
+
+- Permissions for all commands.
+- Minecraft 1.18.2 support.
+
+### [0.2.0] - 2021-10-24
+
+#### Added
+
+- The commands `/easywhitelist remove`, `/easyban`, `/easypardon`, `/easyop` and `/easydeop`.
+- Minecraft 1.18 and 1.18.1 support (2021-11-30).
+
+### [0.1.0] - 2021-10-23
+
+#### Added
 
 - First release for Fabric 1.17.1, with name-based lists and the command `/easywhitelist add`.
