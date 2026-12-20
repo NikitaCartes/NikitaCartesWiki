@@ -19,6 +19,19 @@ test('rewriteLinks changes wiki links and keeps other links', () => {
   assert.equal(rewriteLinks('[a](Config)', 'EasyAuth/Home.md', (t) => pages[t]), '[a](./Config.md)')
 })
 
+test('link conversion skips code', () => {
+  const md = '[[Page]] `[[Page]]`\n\n```mermaid\n[[Page]]\n```\n\n~~~\n[[Page]]\n~~~\n'
+  assert.equal(
+    convertWikiLinks(md),
+    '[Page](Page) `[[Page]]`\n\n```mermaid\n[[Page]]\n```\n\n~~~\n[[Page]]\n~~~\n',
+  )
+  const md2 = '[a](Page) `[a](Page)`\n\n```md\n[a](Page)\n```\n'
+  assert.equal(
+    rewriteLinks(md2, 'Home.md', (t) => t === 'Page' && 'Page.md'),
+    '[a](./Page.md) `[a](Page)`\n\n```md\n[a](Page)\n```\n',
+  )
+})
+
 test('parseSidebar makes groups from bold lines and headings', () => {
   const md = '### EasyAuth\n\n**Start**\n* [Home](Home)\n* [Gone](Gone)\n\n**Setup**\n* [Config](Config#x)\n'
   const linkOf = (t) => t !== 'Gone' && '/' + t

@@ -18,24 +18,36 @@ const outName = (file) => (pageName(file) === 'Home' ? path.join(path.dirname(fi
 const toLink = (file) => '/' + posix(file).replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
 const titleOf = (md, fallback) => md.replace(/^```[\s\S]*?^```/gm, '').match(/^# (.+)$/m)?.[1].trim() ?? fallback
 
+// Applies a Markdown change only to text, not to inline code or fenced code blocks.
+function outsideCode(md, change) {
+  const code = /^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$|(`+)[^`\n]*\2/gm
+  let out = ''
+  let last = 0
+  for (const m of md.matchAll(code)) {
+    out += change(md.slice(last, m.index)) + m[0]
+    last = m.index + m[0].length
+  }
+  return out + change(md.slice(last))
+}
+
 // Changes the GitHub wiki syntax [[image.gif|alt]], [[Page]] and [[Text|Page]] to Markdown.
 // A space in a page name is a hyphen in the file name.
 export function convertWikiLinks(md) {
-  return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, a, b) => {
+  return outsideCode(md, (text) => text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, a, b) => {
     if (/\.(png|jpe?g|gif|svg|webp)$/i.test(a.trim())) return `![${(b ?? '').replace(/^alt=/, '')}](${a.trim().replace(/^\//, '')})`
     return `[${a}](${(b ?? a).trim().replace(/ /g, '-')})`
-  })
+  }))
 }
 
 // Rewrites the GitHub wiki links [text](Page#anchor) to relative .md links.
 // lookup(target) returns the output path of the target page, or undefined for other links.
 export function rewriteLinks(md, fromFile, lookup) {
-  return md.replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (all, target, anchor = '') => {
+  return outsideCode(md, (text) => text.replace(/\]\(([^)\s#]+)(#[^)\s]*)?\)/g, (all, target, anchor = '') => {
     const to = lookup(target)
     if (!to) return all
     const rel = posix(path.relative(path.dirname(fromFile), to))
     return `](${rel.startsWith('.') ? rel : './' + rel}${anchor})`
-  })
+  }))
 }
 
 // Reads _Sidebar.md: a bold line or a heading starts a group, and each link is an item.

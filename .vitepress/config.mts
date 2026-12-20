@@ -1,7 +1,8 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 import { generate } from './wiki.mjs'
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   title: 'NikitaCartes Wiki',
   description: 'Wiki of the NikitaCartes Minecraft mods',
   // GitHub Pages serves the site from /NikitaCartesWiki/. A server of your own serves it from /.
@@ -17,4 +18,4 @@ export default defineConfig({
       { icon: 'discord', link: 'https://discord.gg/UY4nhvUzaK' },
     ],
   },
-})
+}))
