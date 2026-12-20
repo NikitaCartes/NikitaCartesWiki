@@ -3,7 +3,7 @@
 My Discord server for the support of my mods is available here:
 [Discord](https://discord.gg/UY4nhvUzaK)
 
-Each mod page has a changelog at the end. The changelog of EasyAuth is on a separate page: [EasyAuth changelog](EasyAuth/Changelog).
+The wiki of each mod has a Changelog page.
 
 List of my mods:
 
