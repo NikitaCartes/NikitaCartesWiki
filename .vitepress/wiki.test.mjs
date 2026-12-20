@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { convertWikiLinks, parseSidebar, rewriteLinks } from './wiki.mjs'
+import { blobHash, convertWikiLinks, parseLangBranch, parseSidebar, renderPage, rewriteLinks, sourceHash, translationState } from './wiki.mjs'
 
 test('convertWikiLinks changes the GitHub wiki syntax to Markdown', () => {
   assert.equal(convertWikiLinks('[[img/a.gif|Cannot load gif.]]'), '![Cannot load gif.](img/a.gif)')
@@ -39,4 +39,39 @@ test('parseSidebar makes groups from bold lines and headings', () => {
     { text: 'Start', items: [{ text: 'Home', link: '/Home' }] },
     { text: 'Setup', items: [{ text: 'Config', link: '/Config' }] },
   ])
+})
+
+test('parseLangBranch accepts lang/<lang>/<version> branches only', () => {
+  assert.deepEqual(parseLangBranch('lang/ru/latest'), { lang: 'ru', version: 'latest' })
+  assert.deepEqual(parseLangBranch('lang/ru/2.x'), { lang: 'ru', version: '2.x' })
+  assert.deepEqual(parseLangBranch('lang/pt-BR/latest'), { lang: 'pt-BR', version: 'latest' })
+  assert.equal(parseLangBranch('3.x'), undefined)
+  assert.equal(parseLangBranch('lang/ru'), undefined)
+})
+
+test('sourceHash reads the source hash from frontmatter', () => {
+  const hash = 'a'.repeat(40)
+  assert.equal(sourceHash(`---\nsource: ${hash}\n---\n\n# Page\n`), hash)
+  assert.equal(sourceHash('# Page\n'), undefined)
+  assert.equal(sourceHash('---\nsource: nope\n---\n'), undefined)
+})
+
+test('blobHash is the git blob hash and ignores CRLF', () => {
+  assert.equal(blobHash('hello\n'), 'ce013625030ba8dba906f756967f9e9ca394464a')
+  assert.equal(blobHash('hello\r\n'), blobHash('hello\n'))
+})
+
+test('translationState finds fresh, outdated and missing translations', () => {
+  const source = 'English text\n'
+  const fresh = `---\nsource: ${blobHash(source)}\n---\n\nРусский текст\n`
+  const outdated = `---\nsource: ${'0'.repeat(40)}\n---\n\nРусский текст\n`
+  assert.equal(translationState(source, undefined), 'missing')
+  assert.equal(translationState(source, fresh), 'fresh')
+  assert.equal(translationState(source, outdated), 'outdated')
+})
+
+test('renderPage adds warnings, removes the source and the site link', () => {
+  const raw = '---\nsidebar: false\nsource: abc\n---\n\n<!-- site-link -->\nSite link\n<!-- /site-link -->\n\n# Привет\n'
+  const page = renderPage(raw, 'ru/Page.md', () => undefined, { notices: ['Перевод устарел.'] })
+  assert.equal(page.markdown, '---\nsidebar: false\n---\n\n::: warning\nПеревод устарел.\n:::\n\n# Привет\n')
 })

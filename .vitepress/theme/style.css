@@ -1,0 +1,50 @@
+/* The custom language switch replaces the built-in language menus. */
+.VPNavBarTranslations,
+.VPNavBarExtra .translations,
+.VPNavScreenTranslations {
+  display: none !important;
+}
+
+.language-switch {
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.language-switch.nav {
+  display: none;
+  margin-left: 12px;
+}
+
+.language-switch.screen {
+  display: flex;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .language-switch.nav {
+    display: flex;
+  }
+}
+
+.language-switch .item {
+  padding: 6px 4px;
+  color: var(--vp-c-text-2);
+  transition: color 0.25s;
+}
+
+.language-switch a.item:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.language-switch .current {
+  color: var(--vp-c-text-1);
+}
+
+.language-switch .separator {
+  color: var(--vp-c-divider);
+}
