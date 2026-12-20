@@ -1,0 +1,55 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  # An edit of a mod wiki does not start a workflow in this repository.
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the latest commit of each wiki and all its branches
+        env:
+          GIT_TERMINAL_PROMPT: 0
+        run: |
+          for p in $(git config -f .gitmodules --get-regexp '\.path$' | cut -d' ' -f2); do
+            git submodule update --init --remote "$p" &&
+              git -C "$p" fetch -q origin '+refs/heads/*:refs/heads/*' ||
+              echo "::warning::Cannot get $p. Create the wiki of the repository on GitHub."
+          done
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
