@@ -18,6 +18,12 @@ export default withMermaid(defineConfig({
   cleanUrls: true,
   locales,
   markdown: { languageAlias: { hocon: 'properties' } }, // Shiki has no HOCON grammar
+  // Same rendering settings as the GitHub wiki.
+  mermaid: {
+    look: 'neo',
+    flowchart: { diagramPadding: 48 },
+    sequence: { diagramMarginY: 40 },
+  },
   themeConfig: {
     sidebar: sidebars,
     search: { provider: 'local', options: { locales: searchLocales } },
